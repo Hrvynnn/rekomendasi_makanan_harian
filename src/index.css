@@ -1,0 +1,69 @@
+/* Import font harus berada di paling atas, sebelum direktif Tailwind.
+   Alternatif: pindahkan baris ini ke <link> di index.html bila build
+   menolak @import jarak jauh. */
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply text-neutral-900 antialiased;
+    min-height: 100vh;
+    /* Latar lembut: putih hangat dengan kilau hijau & amber yang samar,
+       supaya tidak datar tapi tetap bersih. */
+    background-color: #fafaf9;
+    background-image:
+      radial-gradient(55rem 55rem at -10% -12%, rgba(16, 185, 129, 0.1), transparent 60%),
+      radial-gradient(48rem 48rem at 112% 0%, rgba(245, 158, 11, 0.08), transparent 55%);
+    background-attachment: fixed;
+  }
+
+  /* Judul memakai font display dengan tracking rapat. */
+  h1,
+  h2 {
+    @apply font-display tracking-tight;
+  }
+
+  ::selection {
+    @apply bg-emerald-200 text-emerald-900;
+  }
+}
+
+/* Scrollbar yang ramping dan halus. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #d4d4d4 transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background: #d4d4d4;
+  border-radius: 9999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: #a3a3a3;
+  background-clip: content-box;
+}
+
+/* Hormati preferensi pengguna yang mengurangi animasi. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
